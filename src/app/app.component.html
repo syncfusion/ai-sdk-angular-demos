@@ -1,0 +1,73 @@
+<div class="app">
+  <header class="app-header">
+    <a class="app-header__brand" href="#/" aria-label="Syncfusion AI SDK Sample Browser, home">
+      <svg viewBox="0 0 320 320" class="app-logo" aria-hidden="true">
+        @for (point of logoRects; track $index) {
+          <rect [attr.x]="point[0]" [attr.y]="point[1]" width="70" height="70" class="app-logo__navy" />
+        }
+        <rect x="186" y="143" width="70" height="70" class="app-logo__orange" />
+        <polygon points="248,20 303,67 256,121 202,74" class="app-logo__orange" />
+      </svg>
+      <span class="app-header__product">AI SDK Sample Browser</span>
+    </a>
+    <button ejs-dropdownbutton type="button" aria-label="Theme" title="Theme" [content]="themeMarkup"
+      cssClass="app-header__button app-theme-menu" [items]="themeItems" [enableHtmlSanitizer]="false"
+      (beforeItemRender)="markTheme($event)" (select)="changeTheme($event)"></button>
+    <button ejs-button type="button" [attr.aria-label]="provider().label" [title]="provider().title"
+      [disabled]="provider().disabled" [content]="provider().content" [enableHtmlSanitizer]="false"
+      [cssClass]="'e-primary app-header__provider' + (provider().connected ? ' is-connected' : '')" (click)="openProvider()"></button>
+  </header>
+  <main class="app-main" id="app-main">
+    @for (route of routes(); track route.sample.id) {
+      <div class="sample-layout">
+        <nav class="sample-nav" [class.is-open]="drawer()" id="sample-nav" aria-label="Samples">
+          <a class="sample-nav__back" href="#/" (click)="drawer.set(false)"><span browserIcon="arrow_back"></span><span>Home</span></a>
+          <ol class="sample-nav__list">
+            @for (sample of samples; track sample.id) {
+              <li><a class="sample-nav__item" [href]="routeHash(sample.id)"
+                [attr.aria-current]="sample.id === route.sample.id ? 'page' : null" (click)="drawer.set(false)">
+                <span [browserIcon]="sample.icon"></span><span>{{ sample.title }}</span>
+              </a></li>
+            }
+          </ol>
+        </nav>
+        <div class="sample-nav-backdrop" [class.is-shown]="drawer()" (click)="drawer.set(false)"></div>
+        <div class="sample-main">
+          <button #switcher class="e-btn sample-switch" type="button" title="Switch sample" aria-label="Switch sample"
+            aria-controls="sample-nav" [attr.aria-expanded]="drawer()" (click)="drawer.set(!drawer())">
+            <span browserIcon="menu"></span><span>Switch sample</span>
+          </button>
+          <section samplePage [route]="route"></section>
+        </div>
+      </div>
+    } @empty {
+      <section class="catalog" aria-labelledby="catalog-title">
+        <h1 class="catalog__title" id="catalog-title">AI SDK Samples</h1>
+        <p class="catalog__intro">Run each interactive sample with your own AI provider, and inspect its TypeScript implementation.</p>
+        <ul class="catalog__grid">
+          @for (sample of samples; track sample.id) {
+            <li class="catalog__item">
+              <a class="catalog-card" [href]="routeHash(sample.id)">
+                <div class="catalog-card__head">
+                  <span class="catalog-card__icon"><span [browserIcon]="sample.icon" [size]="22"></span></span>
+                  <span class="catalog-card__tag">{{ sample.tag }}</span>
+                </div>
+                <h2 class="catalog-card__title">{{ sample.title }}</h2>
+                <p class="catalog-card__desc">{{ sample.description }}</p>
+                <span class="catalog-card__open"><span>Open sample</span><span browserIcon="arrow_forward" [size]="16"></span></span>
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </main>
+  <footer class="app-footer">
+    <p>{{ footerNote }}</p>
+    <p class="app-footer__legal">
+      <span>© 2026 Syncfusion, Inc. All Rights Reserved.</span>
+      <a href="https://www.syncfusion.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      <a href="https://www.syncfusion.com/legal/cookie-policy/" target="_blank" rel="noopener noreferrer">Cookie Policy</a>
+    </p>
+  </footer>
+</div>
