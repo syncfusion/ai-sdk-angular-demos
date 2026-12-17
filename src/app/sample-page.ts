@@ -94,10 +94,16 @@ export class SamplePage implements AfterViewInit, OnChanges {
       this.optionsButton().nativeElement.focus();
     };
     document.addEventListener('pointerdown', onOutside, true);
+    const onApplied = (): void => {
+      this.setOverlay(false);
+      this.optionsButton().nativeElement.focus();
+    };
     document.addEventListener('keydown', onKey);
+    document.addEventListener('sample-options-applied', onApplied);
     this.destroyRef.onDestroy(() => {
       document.removeEventListener('pointerdown', onOutside, true);
       document.removeEventListener('keydown', onKey);
+      document.removeEventListener('sample-options-applied', onApplied);
     });
   }
 
