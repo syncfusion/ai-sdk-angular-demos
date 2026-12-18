@@ -1,6 +1,6 @@
 <div class="app">
   <header class="app-header">
-    <a class="app-header__brand" href="#/" aria-label="Syncfusion AI SDK Sample Browser, home">
+    <a class="app-header__brand" href="#/" aria-label="Syncfusion AI SDK Angular Samples, home">
       <svg viewBox="0 0 320 320" class="app-logo" aria-hidden="true">
         @for (point of logoRects; track $index) {
           <rect [attr.x]="point[0]" [attr.y]="point[1]" width="70" height="70" class="app-logo__navy" />
@@ -8,7 +8,7 @@
         <rect x="186" y="143" width="70" height="70" class="app-logo__orange" />
         <polygon points="248,20 303,67 256,121 202,74" class="app-logo__orange" />
       </svg>
-      <span class="app-header__product">AI SDK Sample Browser</span>
+      <span class="app-header__product">AI SDK Angular Samples</span>
     </a>
     <button ejs-dropdownbutton type="button" aria-label="Theme" title="Theme" [content]="themeMarkup"
       cssClass="app-header__button app-theme-menu" [items]="themeItems" [enableHtmlSanitizer]="false"
