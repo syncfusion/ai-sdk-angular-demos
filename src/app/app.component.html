@@ -1,6 +1,6 @@
 <div class="app">
   <header class="app-header">
-    <a class="app-header__brand" href="#/" aria-label="Syncfusion AI SDK Sample Browser, home">
+    <a class="app-header__brand" href="#/" aria-label="Syncfusion AI SDK Angular Samples, home">
       <svg viewBox="0 0 320 320" class="app-logo" aria-hidden="true">
         @for (point of logoRects; track $index) {
           <rect [attr.x]="point[0]" [attr.y]="point[1]" width="70" height="70" class="app-logo__navy" />
@@ -8,7 +8,7 @@
         <rect x="186" y="143" width="70" height="70" class="app-logo__orange" />
         <polygon points="248,20 303,67 256,121 202,74" class="app-logo__orange" />
       </svg>
-      <span class="app-header__product">AI SDK Sample Browser</span>
+      <span class="app-header__product">AI SDK Angular Samples</span>
     </a>
     <button ejs-dropdownbutton type="button" aria-label="Theme" title="Theme" [content]="themeMarkup"
       cssClass="app-header__button app-theme-menu" [items]="themeItems" [enableHtmlSanitizer]="false"
@@ -18,7 +18,8 @@
       [cssClass]="'e-primary app-header__provider' + (provider().connected ? ' is-connected' : '')" (click)="openProvider()"></button>
   </header>
   <main class="app-main" id="app-main">
-    @for (route of routes(); track route.sample.id) {
+    @if (routes()[0]; as route) {
+      <!-- The nav stays in the DOM when the sample changes; only the page below is replaced. -->
       <div class="sample-layout">
         <nav class="sample-nav" [class.is-open]="drawer()" id="sample-nav" aria-label="Samples">
           <a class="sample-nav__back" href="#/" (click)="drawer.set(false)"><span browserIcon="arrow_back"></span><span>Home</span></a>
@@ -37,10 +38,12 @@
             aria-controls="sample-nav" [attr.aria-expanded]="drawer()" (click)="drawer.set(!drawer())">
             <span browserIcon="menu"></span><span>Switch sample</span>
           </button>
-          <section samplePage [route]="route"></section>
+          @for (page of routes(); track page.sample.id) {
+            <section samplePage [route]="page"></section>
+          }
         </div>
       </div>
-    } @empty {
+    } @else {
       <section class="catalog" aria-labelledby="catalog-title">
         <h1 class="catalog__title" id="catalog-title">AI SDK Samples</h1>
         <p class="catalog__intro">Run each interactive sample with your own AI provider, and inspect its TypeScript implementation.</p>
