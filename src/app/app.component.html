@@ -18,7 +18,8 @@
       [cssClass]="'e-primary app-header__provider' + (provider().connected ? ' is-connected' : '')" (click)="openProvider()"></button>
   </header>
   <main class="app-main" id="app-main">
-    @for (route of routes(); track route.sample.id) {
+    @if (routes()[0]; as route) {
+      <!-- The nav stays in the DOM when the sample changes; only the page below is replaced. -->
       <div class="sample-layout">
         <nav class="sample-nav" [class.is-open]="drawer()" id="sample-nav" aria-label="Samples">
           <a class="sample-nav__back" href="#/" (click)="drawer.set(false)"><span browserIcon="arrow_back"></span><span>Home</span></a>
@@ -37,10 +38,12 @@
             aria-controls="sample-nav" [attr.aria-expanded]="drawer()" (click)="drawer.set(!drawer())">
             <span browserIcon="menu"></span><span>Switch sample</span>
           </button>
-          <section samplePage [route]="route"></section>
+          @for (page of routes(); track page.sample.id) {
+            <section samplePage [route]="page"></section>
+          }
         </div>
       </div>
-    } @empty {
+    } @else {
       <section class="catalog" aria-labelledby="catalog-title">
         <h1 class="catalog__title" id="catalog-title">AI SDK Samples</h1>
         <p class="catalog__intro">Run each interactive sample with your own AI provider, and inspect its TypeScript implementation.</p>
