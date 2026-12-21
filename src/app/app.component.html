@@ -13,9 +13,15 @@
     <button ejs-dropdownbutton type="button" aria-label="Theme" title="Theme" [content]="themeMarkup"
       cssClass="app-header__button app-theme-menu" [items]="themeItems" [enableHtmlSanitizer]="false"
       (beforeItemRender)="markTheme($event)" (select)="changeTheme($event)"></button>
-    <button ejs-button type="button" [attr.aria-label]="provider().label" [title]="provider().title"
-      [disabled]="provider().disabled" [content]="provider().content" [enableHtmlSanitizer]="false"
-      [cssClass]="'e-primary app-header__provider' + (provider().connected ? ' is-connected' : '')" (click)="openProvider()"></button>
+    @if (provider().online) {
+      <span class="app-header__chip" [class.is-live]="provider().connected" role="status">
+        <span browserIcon="check" [size]="16"></span>{{ provider().label }}
+      </span>
+    } @else {
+      <button ejs-button type="button" [attr.aria-label]="provider().label" [title]="provider().title"
+        [disabled]="provider().disabled" [content]="provider().content" [enableHtmlSanitizer]="false"
+        [cssClass]="'e-primary app-header__provider' + (provider().connected ? ' is-connected' : '')" (click)="openProvider()"></button>
+    }
   </header>
   <main class="app-main" id="app-main">
     @if (routes()[0]; as route) {
