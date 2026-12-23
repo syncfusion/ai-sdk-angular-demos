@@ -58,7 +58,6 @@
     "zone.js": "~0.15.1"
   },
   "devDependencies": {
-    "gulp": "^5.0.0",
     "@angular/build": "^21.2.22",
     "@angular/cli": "^21.2.22",
     "@angular/compiler-cli": "^21.2.22",
