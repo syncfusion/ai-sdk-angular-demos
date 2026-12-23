@@ -35,6 +35,7 @@
           },
           "configurations": {
             "production": {
+              "outputHashing": "all",
               "optimization": {
                 "scripts": true,
                 "styles": true,
